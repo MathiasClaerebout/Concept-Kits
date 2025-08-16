@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concept Kits Lab</title>
+  <meta name="description" content="Crée, stocke et exporte tes idées de maillots de foot.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23000'/><text x='50' y='60' text-anchor='middle' font-size='60' fill='white'>⚽</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">⚽</div>
+      <div>
+        <h1>Concept Kits Lab</h1>
+        <p class="tagline">Ideate • Organize • Export</p>
+      </div>
+    </div>
+    <nav class="actions">
+      <button id="btn-new" class="primary">+ Nouvelle fiche</button>
+      <button id="btn-export-json" title="Exporter toute la base en JSON">Exporter JSON</button>
+      <label class="file-btn">
+        Importer JSON
+        <input type="file" id="input-import-json" accept="application/json">
+      </label>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Créer / Éditer une idée</h2>
+      <form id="kit-form" class="grid-form">
+        <input type="hidden" id="kit-id">
+        <div class="field">
+          <label for="country">Pays</label>
+          <input id="country" required placeholder="Croatia, Japan, Nigeria…">
+        </div>
+        <div class="field">
+          <label for="team">Équipe / Club</label>
+          <input id="team" placeholder="National Team, Dinamo Zagreb…">
+        </div>
+        <div class="field">
+          <label for="theme">Thème créatif</label>
+          <input id="theme" placeholder="medieval chess heritage, coastal patterns">
+        </div>
+        <div class="field">
+          <label for="symbols">Symboles / Motifs</label>
+          <input id="symbols" placeholder="checkerboard, falcon, waves, oak leaves">
+        </div>
+        <div class="field">
+          <label for="palette">Couleurs</label>
+          <input id="palette" placeholder="crimson, white, midnight blue">
+        </div>
+        <div class="field">
+          <label for="style">Style</label>
+          <input id="style" placeholder="modern, slightly unconventional, rooted in identity">
+        </div>
+        <div class="field">
+          <label for="pattern">Pattern / Texture</label>
+          <input id="pattern" placeholder="fractured checks, subtle emboss, micro-mosaic">
+        </div>
+        <div class="field">
+          <label for="cut">Coupe / Détails</label>
+          <input id="cut" placeholder="slim fit, ribbed collar, raglan sleeves">
+        </div>
+        <div class="field">
+          <label for="sponsor">Sponsor / Branding</label>
+          <input id="sponsor" placeholder="swoosh/badge placement, monochrome sponsor">
+        </div>
+        <div class="field">
+          <label for="notes">Notes (FR/EN)</label>
+          <textarea id="notes" rows="3" placeholder="Contraintes, références, nuances…"></textarea>
+        </div>
+        <div class="field">
+          <label for="imageUrl">Image (optionnel)</label>
+          <input id="imageUrl" placeholder="URL d'une référence (optionnel)">
+        </div>
+        <div class="buttons">
+          <button type="button" id="btn-generate" class="primary">Générer le prompt (EN)</button>
+          <button type="submit" class="accent">Enregistrer</button>
+          <button type="reset">Réinitialiser</button>
+        </div>
+        <div class="field full">
+          <label for="prompt">Prompt IA (anglais)</label>
+          <textarea id="prompt" rows="6" placeholder="Generated prompt will appear here…" required></textarea>
+          <div class="prompt-actions">
+            <button type="button" id="btn-copy">Copier</button>
+            <button type="button" id="btn-download">Télécharger .txt</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Galerie</h2>
+      <div class="toolbar">
+        <input id="search" placeholder="Recherche (pays, équipe, mots-clés)…">
+        <select id="filter-country"><option value="">Tous les pays</option></select>
+        <select id="filter-color"><option value="">Toutes les couleurs</option></select>
+        <button id="btn-clear-filters">Effacer filtres</button>
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty">Aucune fiche pour le moment. Crée ta première idée !</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Made for you • LocalStorage — tes données restent dans ton navigateur</span>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <img class="thumb" alt="aperçu">
+      <div class="content">
+        <h3 class="title"></h3>
+        <p class="meta"></p>
+        <p class="snippet"></p>
+      </div>
+      <div class="card-actions">
+        <button data-action="copy">Copier prompt</button>
+        <button data-action="export">.txt</button>
+        <button data-action="edit">Éditer</button>
+        <button data-action="delete" class="danger">Supprimer</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
